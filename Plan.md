@@ -1,0 +1,20 @@
+# Plan - Digital Heroes Print (PRD Level 2 assignment)
+
+## Approach
+Next.js 16 + Supabase. Everything parameter-driven: products are rows with a `config` jsonb (sizes, materials, options, tiers, print rules), designs are JSON (mm coordinates), and one layout/fitting code path drives the browser preview and the server print engine.
+
+## State (this session)
+- Full app built and compiling (`next build` passes). Print engine verified by rendering all 6 products to PDF/PNG and a 3-row CSV merge.
+- NOT yet run against a real Supabase project (no new account/keys yet). Not deployed.
+
+## Key decisions
+- Server-authoritative pricing; print-area clamp enforced client and server.
+- Approval gate: print files only generate after an approved proof (`generatePrintFiles` throws otherwise; admin advance to production is blocked).
+- Sandbox payment gateway + Stripe Checkout when keys exist.
+- Service-role signup to avoid email-confirm blocking review.
+
+## Next steps
+1. User creates NEW Supabase project + NEW Vercel account; fills `.env.local`.
+2. `npm run db:setup`, then end-to-end test: signup, configure, design, checkout, proof approve, admin download, CSV merge, reorder.
+3. Deploy to Vercel (env vars in dashboard), smoke test live URL, put test credentials in README/submission.
+4. Email hr@digitalheroes.co.in with live link + credentials.
