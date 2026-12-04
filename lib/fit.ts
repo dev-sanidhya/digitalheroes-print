@@ -17,6 +17,7 @@ export interface FitResult {
   lines: string[];
   widths: number[]; // mm per line
   lineHeight: number; // mm
+  capMm: number; // cap height in mm at the fitted size
   overflow: boolean;
 }
 
@@ -30,7 +31,7 @@ function measure(line: string, sizeMm: number, tracking: number, adv: Advance) {
   return w;
 }
 
-export function fitText(el: DesignElement, text: string, adv: Advance): FitResult {
+export function fitText(el: DesignElement, text: string, adv: Advance, cap = 0.72): FitResult {
   const lines = text.split("\n");
   const fit = el.fit ?? { mode: "none" as const, min: el.size ?? 12, max: el.size ?? 12 };
   const requested = el.size ?? 12;
@@ -41,7 +42,7 @@ export function fitText(el: DesignElement, text: string, adv: Advance): FitResul
   const fits = (pt: number, tr: number) => {
     const mm = pt * PT_TO_MM;
     const widths = lines.map((l) => measure(l, mm, tr, adv));
-    const ok = Math.max(...widths, 0) <= boxW + 1e-6 && lines.length * mm * LINE_HEIGHT <= boxH + 1e-6;
+    const ok = Math.max(...widths, 0) <= boxW + 1e-6 && ((lines.length - 1) * mm * LINE_HEIGHT + cap * mm) <= boxH + 1e-6;
     return { ok, widths, mm };
   };
 
@@ -81,7 +82,7 @@ export function fitText(el: DesignElement, text: string, adv: Advance): FitResul
       res = fits(pt, tracking);
     }
   }
-  return { sizePt: pt, tracking, lines, widths: res.widths, lineHeight: res.mm * LINE_HEIGHT, overflow: !res.ok };
+  return { sizePt: pt, tracking, lines, widths: res.widths, lineHeight: res.mm * LINE_HEIGHT, capMm: cap * res.mm, overflow: !res.ok };
 }
 
 export const fillTokens = (text: string, values: Record<string, string>) =>

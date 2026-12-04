@@ -105,6 +105,7 @@ export interface ProductConfig {
     dpi: number; // PNG output resolution
     shape: PrintShape;
     radius: number; // mm, for rounded
+    cutline?: boolean; // draw a vector cut contour in the print PDF
   };
   variable_data: boolean;
   bg_default?: string;

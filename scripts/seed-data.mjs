@@ -36,7 +36,7 @@ export const products = [
       pricing: { base_unit: 4, per_m2: 4200, min_unit: 9, setup: 450 },
       tiers: tiers([[100, 0.08], [250, 0.15], [500, 0.22], [1000, 0.3]]),
       quantity: { min: 10, max: 20000, default: 100, presets: [50, 100, 250, 500, 1000] },
-      print: { bleed: 3, safe: 2, dpi: 300, shape: "rounded", radius: 3 },
+      print: { bleed: 3, safe: 2, dpi: 300, shape: "rounded", radius: 3, cutline: true },
       variable_data: false,
     },
     templates: [
@@ -63,7 +63,7 @@ export const products = [
       pricing: { base_unit: 18, per_m2: 900, min_unit: 22, setup: 600 },
       tiers: tiers([[100, 0.1], [250, 0.18], [500, 0.25], [1000, 0.32]]),
       quantity: { min: 10, max: 10000, default: 100, presets: [50, 100, 250, 500, 1000] },
-      print: { bleed: 3, safe: 5, dpi: 300, shape: "rect", radius: 0 },
+      print: { bleed: 3, safe: 5, dpi: 300, shape: "rect", radius: 0, cutline: false },
       variable_data: true,
     },
     templates: [
@@ -90,7 +90,7 @@ export const products = [
       pricing: { base_unit: 95, per_m2: 5200, min_unit: 140, setup: 800 },
       tiers: tiers([[25, 0.06], [50, 0.1], [100, 0.18], [250, 0.26]]),
       quantity: { min: 5, max: 5000, default: 50, presets: [25, 50, 100, 250] },
-      print: { bleed: 3, safe: 6, dpi: 300, shape: "rounded", radius: 14 },
+      print: { bleed: 3, safe: 6, dpi: 300, shape: "rounded", radius: 14, cutline: true },
       variable_data: true,
     },
     templates: [
@@ -118,7 +118,7 @@ export const products = [
       pricing: { base_unit: 600, per_m2: 250000, min_unit: 700, setup: 0 },
       tiers: tiers([[10, 0.05], [25, 0.1], [50, 0.15]]),
       quantity: { min: 1, max: 500, default: 1, presets: [1, 5, 10, 25] },
-      print: { bleed: 1, safe: 1.5, dpi: 600, shape: "rect", radius: 0 },
+      print: { bleed: 1, safe: 1.5, dpi: 600, shape: "rect", radius: 0, cutline: true },
       variable_data: false,
     },
     templates: [
@@ -143,7 +143,7 @@ export const products = [
       pricing: { base_unit: 450, per_m2: 400000, min_unit: 500, setup: 500 },
       tiers: tiers([[5, 0.05], [10, 0.1], [25, 0.18], [50, 0.25]]),
       quantity: { min: 1, max: 1000, default: 1, presets: [1, 5, 10, 25] },
-      print: { bleed: 1, safe: 2.5, dpi: 600, shape: "rounded", radius: 2 },
+      print: { bleed: 1, safe: 2.5, dpi: 600, shape: "rounded", radius: 2, cutline: true },
       variable_data: true,
     },
     templates: [
@@ -171,7 +171,7 @@ export const products = [
       pricing: { base_unit: 120, per_m2: 18000, min_unit: 250, setup: 700 },
       tiers: tiers([[10, 0.06], [50, 0.14], [100, 0.22], [250, 0.3]]),
       quantity: { min: 1, max: 2000, default: 1, presets: [1, 10, 50, 100] },
-      print: { bleed: 2, safe: 4, dpi: 300, shape: "rounded", radius: 8 },
+      print: { bleed: 2, safe: 4, dpi: 300, shape: "rounded", radius: 8, cutline: true },
       variable_data: false,
     },
     templates: [
