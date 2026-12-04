@@ -225,3 +225,12 @@ create policy notifications_own on public.notifications for select using (user_i
 -- print_files: no customer policy at all -> customers can never read production files.
 drop policy if exists print_files_admin on public.print_files;
 create policy print_files_admin on public.print_files for select using (public.is_admin());
+
+-- ---------------------------------------------------------------- API grants
+-- (projects created with "grant API access automatically" off need these; RLS above is the real gate)
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select on public.divisions, public.products, public.templates to anon, authenticated;
+grant select on public.profiles, public.orders, public.proofs, public.order_events, public.notifications, public.print_files to authenticated;
+grant select, insert, update, delete on public.designs to authenticated;
