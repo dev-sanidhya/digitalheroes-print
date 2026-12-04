@@ -1,0 +1,45 @@
+<!-- To: hr@digitalheroes.co.in
+     Subject: PRD Level 2 Submission - Digital Heroes Print Platform - Sanidhya Shishodia -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#111;max-width:640px">
+<p>Hi Digital Heroes team,</p>
+
+<p>I have completed the PRD Level 2 assignment: a fully working web-to-print platform covering all six divisions, built and deployed within the timeline.</p>
+
+<p><b>Live site:</b> <a href="https://dh-print-platform.vercel.app">dh-print-platform.vercel.app</a><br>
+<b>Source code:</b> <a href="https://github.com/dev-sanidhya/digitalheroes-print">GitHub repository</a></p>
+
+<p><b>Test credentials</b></p>
+<table style="border-collapse:collapse;font-size:14px">
+<tr><td style="padding:4px 14px 4px 0"><b>Customer</b></td><td>customer@dhprint.demo</td><td style="padding-left:14px">DHprint#2026</td></tr>
+<tr><td style="padding:4px 14px 4px 0"><b>Admin</b></td><td>admin@dhprint.demo</td><td style="padding-left:14px">DHprint#2026</td></tr>
+</table>
+<p>New customers can also sign up at /signup. Test card for checkout: 4242 4242 4242 4242, any future expiry, any CVC.</p>
+
+<p><b>What is built</b></p>
+<ul>
+<li><b>Flexible catalogue:</b> one parameter-driven product per division (labels and stickers, race numbers, MTB boards, stamps, trophies, laser-cut). Size, material, options and volume tiers are data, so there is no SKU per size.</li>
+<li><b>Instant pricing:</b> live per-unit price by size, material, finish and quantity, with automatic volume discounts and VAT-inclusive totals. The server recomputes every price at checkout.</li>
+<li><b>Web-to-print designer:</b> in-browser editor with templates, fonts, colours, logo upload, move, resize and rotate. Editing is locked to the print area, with bleed and cut-line guides and a real-time proof preview. Finished artwork (PDF, SVG, AI, PNG) can be uploaded instead.</li>
+<li><b>Print-file engine (server-side):</b> vector PDF and high-resolution PNG per order with bleed and cut contour, shrink-to-fit, fill and tracking rules per placeholder, and CSV variable-data merge that produces one artwork file per row. Outputs follow the OrderID_ProductType_Date_Output convention.</li>
+<li><b>Proofs and approvals:</b> versioned proofs (v1, v2 ...), approval log with who, which version and when, change requests, and an approval gate so print-ready files only unlock once a proof is approved.</li>
+<li><b>Customer dashboard:</b> profile, order history with live status, active proofs, saved designs with a print-readiness score, one-click reorder and downloadable invoices.</li>
+<li><b>Production dashboard:</b> searchable job database, ready-for-production indicators, authenticated file downloads, pipeline (Quote, Order, Artwork, Proof, Production, Completed), reports and analytics, archive, user management, and product and template management. A Xero-ready CSV export is included.</li>
+<li><b>Security and structure:</b> Supabase Auth, role-based access enforced in the route layer, the server and Postgres row-level security, private storage buckets, and email notifications through an outbox with Resend support.</li>
+</ul>
+
+<p><b>Quick tour (about 2 minutes)</b></p>
+<ol>
+<li>Sign in as the customer, open Race and Event Numbers, change size and quantity and watch the price and discounts update.</li>
+<li>Click Design it online, edit the template (try dragging beyond the print area), then continue to checkout and pay with the test card.</li>
+<li>Open the order, review proof v1, request a change, submit a revision and approve v2.</li>
+<li>Sign in as the admin: open the job, advance it through production, download the generated print files, and view reports.</li>
+<li>Back as the customer, reorder the job in one click from the dashboard.</li>
+</ol>
+
+<p>I tested the full checklist from section 16 of the brief against the live site, including signup and login, pricing and volume discounts, print-area constraints, proof versioning and the approval gate, print-file and CSV output, reorder, admin pipeline and downloads, role isolation, mobile and desktop layouts, and error handling. The README in the repository documents the architecture, database schema, setup steps and the decisions I made where the brief was open.</p>
+
+<p>Thank you for the opportunity. I would be glad to walk you through the build or the design decisions.</p>
+
+<p>Best regards,<br>
+Sanidhya Shishodia</p>
+</div>

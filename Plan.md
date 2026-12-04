@@ -19,3 +19,9 @@ Next.js 16 + Supabase. Everything parameter-driven: products are rows with a `co
 2. `npm run db:setup`, then end-to-end test: signup, configure, design, checkout, proof approve, admin download, CSV merge, reorder.
 3. Deploy to Vercel (env vars in dashboard), smoke test live URL, put test credentials in README/submission.
 4. Email hr@digitalheroes.co.in with live link + credentials.
+
+## Session 2 update
+- Live QA (50 automated checks against production) passed: auth, pricing/discount tiers, server-side clamps, RLS isolation, approval gate, print files, Xero export, audit log.
+- Fixed: designer drag (pointer capture handlers moved to the svg), mobile hero overlap.
+- Test data cleaned (unpaid quotes, QA user); 5 paid sample orders remain.
+- Submission email drafted in SUBMISSION_EMAIL.html (not sent). Repo is private: make public or add reviewers before sending.
