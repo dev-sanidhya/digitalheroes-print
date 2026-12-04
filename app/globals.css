@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* UI fonts + print-engine fonts: one set of files for browser and server */
+@font-face { font-family: "UI Sans"; src: url(/fonts/Inter_400Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UI Sans"; src: url(/fonts/Inter_700Bold.ttf); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "UI Display"; src: url(/fonts/SpaceGrotesk_500Medium.ttf); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "UI Display"; src: url(/fonts/SpaceGrotesk_700Bold.ttf); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "UI Serif"; src: url(/fonts/InstrumentSerif_400Regular_Italic.ttf); font-style: italic; font-display: swap; }
+@font-face { font-family: "UI Mono"; src: url(/fonts/JetBrainsMono_400Regular.ttf); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "UI Mono"; src: url(/fonts/JetBrainsMono_700Bold.ttf); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "DH Inter"; src: url(/fonts/Inter_400Regular.ttf); }
+@font-face { font-family: "DH Inter Bold"; src: url(/fonts/Inter_700Bold.ttf); }
+@font-face { font-family: "DH Grotesk"; src: url(/fonts/SpaceGrotesk_700Bold.ttf); }
+@font-face { font-family: "DH Serif"; src: url(/fonts/DMSerifDisplay_400Regular.ttf); }
+@font-face { font-family: "DH Bebas"; src: url(/fonts/BebasNeue_400Regular.ttf); }
+@font-face { font-family: "DH Mono"; src: url(/fonts/JetBrainsMono_700Bold.ttf); }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #0a0b16;
+  --color-ink-2: #14162a;
+  --color-forest: #1b2a2a;
+  --color-cream: #f4f0e8;
+  --color-paper: #fbf9f4;
+  --color-line: #ddd6c7;
+  --color-sage: #6ea57f;
+  --color-sage-dark: #3f6b50;
+  --color-sage-soft: #e4ece4;
+  --color-copper: #cf6a2b;
+  --color-copper-dark: #a9531c;
+  --color-copper-soft: #f3e3d3;
+  --font-sans: "UI Sans", system-ui, sans-serif;
+  --font-display: "UI Display", "UI Sans", sans-serif;
+  --font-serif: "UI Serif", Georgia, serif;
+  --font-mono: "UI Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+::selection { background: var(--color-sage); color: #fff; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-sage-dark); }
+.italic-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-sage); letter-spacing: 0; }
+.card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 14px; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--color-copper); color: #fff; box-shadow: 0 6px 18px -8px var(--color-copper); }
+.btn-primary:hover:not(:disabled) { background: var(--color-copper-dark); transform: translateY(-1px); }
+.btn-dark { background: var(--color-ink); color: var(--color-cream); }
+.btn-dark:hover:not(:disabled) { background: var(--color-forest); }
+.btn-ghost { background: transparent; border-color: var(--color-line); color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled) { background: var(--color-sage-soft); border-color: var(--color-sage); }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.input { width: 100%; background: #fff; border: 1px solid var(--color-line); border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none; transition: border-color .15s, box-shadow .15s; }
+.input:focus { border-color: var(--color-sage); box-shadow: 0 0 0 3px rgba(110,165,127,.25); }
+.label { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #5b5f55; margin-bottom: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 6px; background: var(--color-sage-soft); border: 1px solid #c9dccb; color: var(--color-sage-dark); }
+.badge-copper { background: var(--color-copper-soft); border-color: #e6c6a8; color: var(--color-copper-dark); }
+.badge-dark { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream); }
+.badge-warn { background: #fdecea; border-color: #f2b9b2; color: #b3261e; }
+
+.rise { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.tile { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, border-color .25s; }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(10,11,22,.45); border-color: var(--color-sage); }
+.grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 14px 14px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
