@@ -4,6 +4,8 @@ A web-to-print platform for a six-division print business: labels & stickers, ra
 
 **Stack:** Next.js 16 (App Router) + React 19 + Tailwind 4, Supabase (Postgres, Auth, Storage), server-side print engine (`pdf-lib` + `@napi-rs/canvas`), Stripe Checkout (optional) with a built-in test-mode gateway.
 
+**Live:** https://dh-print-platform.vercel.app
+
 ## Test credentials (created by `npm run db:setup`)
 
 | Role | Email | Password |

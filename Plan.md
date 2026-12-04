@@ -5,7 +5,8 @@ Next.js 16 + Supabase. Everything parameter-driven: products are rows with a `co
 
 ## State (this session)
 - Full app built and compiling (`next build` passes). Print engine verified by rendering all 6 products to PDF/PNG and a 3-row CSV merge.
-- NOT yet run against a real Supabase project (no new account/keys yet). Not deployed.
+- Run end to end against Supabase project dh-print-platform and deployed to Vercel: https://dh-print-platform.vercel.app (team sanidhyas-projects). Live order, proof approval, print files, invoice verified.
+- Remaining: designer drag/resize manual QA, mobile QA, Stripe/Resend untested, push to GitHub, submit to hr@digitalheroes.co.in.
 
 ## Key decisions
 - Server-authoritative pricing; print-area clamp enforced client and server.
