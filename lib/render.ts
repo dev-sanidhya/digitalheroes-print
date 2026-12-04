@@ -4,9 +4,8 @@ import path from "node:path";
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, PDFFont, PDFPage, rgb, degrees } from "pdf-lib";
 import { createCanvas, GlobalFonts, loadImage, type Image } from "@napi-rs/canvas";
-import { FONTS, PT_TO_MM, fontByKey } from "./fonts";
-import { FONT_METRICS } from "./font-metrics";
-import { fitText, fillTokens, type Advance } from "./fit";
+import { FONTS, fontByKey } from "./fonts";
+import type { Advance } from "./fit";
 import { shapePath } from "./geometry";
 import type { Design, DesignElement, PrintShape } from "./types";
 
@@ -68,10 +67,8 @@ export interface RenderCtx {
   images: Map<string, Buffer>; // storage path -> bytes
 }
 
-interface TextItem {
-  kind: "text"; el: DesignElement; fontKey: string; sizeMm: number; tracking: number; color: string;
-  lines: { text: string; x: number; baseline: number }[]; overflow: boolean;
-}
+import { layoutTextEl, type TextLayout } from "./layout";
+type TextItem = TextLayout & { kind: "text" };
 type Item = TextItem | { kind: "rect"; el: DesignElement } | { kind: "image"; el: DesignElement };
 
 export function layout(design: Design, ctx: RenderCtx): Item[] {
@@ -80,21 +77,8 @@ export function layout(design: Design, ctx: RenderCtx): Item[] {
     if (el.type === "rect") items.push({ kind: "rect", el });
     else if (el.type === "image") { if (el.path && ctx.images.has(el.path)) items.push({ kind: "image", el }); }
     else {
-      const raw = fillTokens(el.text ?? "", ctx.values ?? {});
-      if (!raw.trim()) continue;
-      const fontKey = el.font ?? "inter";
-      const cap = FONT_METRICS[fontKey]?.cap ?? 0.72;
-      const adv = advanceFor(fontKey);
-      const f = fitText(el, raw, adv, cap);
-      const sizeMm = f.sizePt * PT_TO_MM;
-      const blockH = (f.lines.length - 1) * f.lineHeight + f.capMm;
-      const top = el.y + (el.h - blockH) / 2;
-      const lines = f.lines.map((t, i) => {
-        const w = f.widths[i];
-        const x = el.align === "left" ? el.x : el.align === "right" ? el.x + el.w - w : el.x + (el.w - w) / 2;
-        return { text: t, x, baseline: top + f.capMm + i * f.lineHeight };
-      });
-      items.push({ kind: "text", el, fontKey, sizeMm, tracking: f.tracking, color: el.color ?? "#000000", lines, overflow: f.overflow });
+      const t = layoutTextEl(el, ctx.values ?? {}, advanceFor);
+      if (t) items.push({ kind: "text", ...t });
     }
   }
   return items;
