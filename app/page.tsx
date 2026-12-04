@@ -13,7 +13,7 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-ink text-cream">
         <div className="grain absolute inset-0" />
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-forest" />
-        <div className="absolute bottom-10 right-16 h-16 w-16 rounded-full bg-copper" />
+        <div className="absolute bottom-10 right-16 hidden h-16 w-16 rounded-full bg-copper md:block" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-28">
           <div className="eyebrow !text-sage">§ web-to-print platform · 2026</div>
           <h1 className="mt-4 max-w-4xl text-5xl font-bold leading-[1.02] md:text-7xl">
@@ -24,9 +24,9 @@ export default async function Home() {
             <Link href="#products" className="btn btn-primary">Browse the range →</Link>
             <Link href="#calculator" className="btn btn-ghost !border-white/25 !text-cream hover:!bg-white/10">Get an instant price</Link>
           </div>
-          <dl className="mt-12 flex gap-8 text-cream/70">
+          <dl className="mt-12 flex flex-wrap gap-x-8 gap-y-4 text-cream/70">
             {[["6", "product divisions"], ["Instant", "pricing, no quotes"], ["1-click", "reorder"]].map(([a, b]) => (
-              <div key={b}><dt className="font-display text-3xl font-bold text-cream">{a}</dt><dd className="font-mono text-[11px] uppercase tracking-[0.14em]">{b}</dd></div>
+              <div key={b}><dt className="whitespace-nowrap font-display text-3xl font-bold text-cream">{a}</dt><dd className="font-mono text-[11px] uppercase tracking-[0.14em]">{b}</dd></div>
             ))}
           </dl>
         </div>
