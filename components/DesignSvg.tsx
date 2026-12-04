@@ -16,11 +16,12 @@ export const fileUrl = (path: string, bucket = "uploads") => `/api/files?bucket=
 
 /** Renders a design exactly as the print engine lays it out (same fitting rules). */
 export default function DesignSvg({
-  design, shape = "rect", radius = 0, bleed = 3, values = {}, localUrls, proofMask = false, className, children, svgRef, onOverflow,
+  design, shape = "rect", radius = 0, bleed = 3, values = {}, localUrls, proofMask = false, className, children, svgRef, onOverflow, onPointerMove, onPointerUp,
 }: {
   design: Design; shape?: PrintShape; radius?: number; bleed?: number; values?: Record<string, string>;
   localUrls?: Record<string, string>; proofMask?: boolean; className?: string; children?: React.ReactNode;
   svgRef?: React.Ref<SVGSVGElement>; onOverflow?: (ids: string[]) => void;
+  onPointerMove?: React.PointerEventHandler<SVGSVGElement>; onPointerUp?: React.PointerEventHandler<SVGSVGElement>;
 }) {
   const ready = useFontsReady();
   const W = design.w + 2 * bleed, H = design.h + 2 * bleed;
@@ -34,7 +35,7 @@ export default function DesignSvg({
   const uid = `m${Math.abs(hash(JSON.stringify(design.bg) + design.w + design.h))}`;
 
   return (
-    <svg ref={svgRef} viewBox={`${-bleed} ${-bleed} ${W} ${H}`} className={className} style={{ touchAction: "none", userSelect: "none" }} xmlns="http://www.w3.org/2000/svg">
+    <svg ref={svgRef} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} viewBox={`${-bleed} ${-bleed} ${W} ${H}`} className={className} style={{ touchAction: "none", userSelect: "none" }} xmlns="http://www.w3.org/2000/svg">
       <defs><clipPath id={uid}><path d={path} /></clipPath></defs>
       <rect x={-bleed} y={-bleed} width={W} height={H} fill={design.bg} />
       {items.map(({ el, t }) => {

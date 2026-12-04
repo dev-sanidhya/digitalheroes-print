@@ -337,16 +337,16 @@ export default function Designer({ product, templates, saved, revise, loggedIn, 
         <section className="order-1 lg:order-2">
           <div className="card grain grid place-items-center p-3 md:p-6" style={{ background: "#14162a" }}>
             <DesignSvg design={design} shape={shape} radius={cfg.print.radius} bleed={bleed} values={values} localUrls={localUrls} svgRef={svgRef}
-              onOverflow={setOverflow} className="max-h-[68vh] w-full cursor-default">
+              onOverflow={setOverflow} onPointerMove={onMove} onPointerUp={endDrag} className="max-h-[68vh] w-full cursor-default">
               {/* guides */}
               <rect x={-bleed + 0.2} y={-bleed + 0.2} width={design.w + 2 * bleed - 0.4} height={design.h + 2 * bleed - 0.4} fill="none" stroke="#e5484d" strokeWidth={hr * 0.12} strokeDasharray={`${hr * 0.5} ${hr * 0.4}`} pointerEvents="none" />
               <rect x={area.x} y={area.y} width={area.w} height={area.h} fill="none" stroke="#3dd68c" strokeWidth={hr * 0.12} strokeDasharray={`${hr * 0.5} ${hr * 0.4}`} pointerEvents="none" />
               <CutShape shape={shape} w={design.w} h={design.h} r={cfg.print.radius} sw={hr * 0.1} />
               {/* hit areas */}
-              <rect x={-bleed} y={-bleed} width={design.w + 2 * bleed} height={design.h + 2 * bleed} fill="transparent" onPointerDown={() => setSelected(null)} onPointerMove={onMove} onPointerUp={endDrag} />
+              <rect x={-bleed} y={-bleed} width={design.w + 2 * bleed} height={design.h + 2 * bleed} fill="transparent" onPointerDown={() => setSelected(null)} />
               {design.elements.map((e) => !e.locked && (
                 <rect key={e.id} x={e.x} y={e.y} width={e.w} height={e.h} fill="transparent" style={{ cursor: "move" }}
-                  transform={`rotate(${e.rotation} ${e.x + e.w / 2} ${e.y + e.h / 2})`} onPointerDown={(ev) => startDrag(ev, "move", e)} onPointerMove={onMove} onPointerUp={endDrag} />
+                  transform={`rotate(${e.rotation} ${e.x + e.w / 2} ${e.y + e.h / 2})`} onPointerDown={(ev) => startDrag(ev, "move", e)} />
               ))}
               {el && !el.locked && (
                 <g transform={`rotate(${el.rotation} ${el.x + el.w / 2} ${el.y + el.h / 2})`} pointerEvents="none">
@@ -359,8 +359,8 @@ export default function Designer({ product, templates, saved, revise, loggedIn, 
                 const rp = (x: number, y: number) => ({ x: cx + (x - cx) * Math.cos(r) - (y - cy) * Math.sin(r), y: cy + (x - cx) * Math.sin(r) + (y - cy) * Math.cos(r) });
                 const rot = rp(cx, el.y - hr * 3), rs = rp(el.x + el.w, el.y + el.h);
                 return (<>
-                  <circle cx={rot.x} cy={rot.y} r={hr * 1.1} fill="#fff" stroke="#cf6a2b" strokeWidth={hr * 0.16} style={{ cursor: "grab" }} onPointerDown={(ev) => startDrag(ev, "rotate", el)} onPointerMove={onMove} onPointerUp={endDrag} />
-                  <rect x={rs.x - hr} y={rs.y - hr} width={hr * 2} height={hr * 2} fill="#cf6a2b" stroke="#fff" strokeWidth={hr * 0.12} style={{ cursor: "nwse-resize" }} onPointerDown={(ev) => startDrag(ev, "resize", el)} onPointerMove={onMove} onPointerUp={endDrag} />
+                  <circle cx={rot.x} cy={rot.y} r={hr * 1.1} fill="#fff" stroke="#cf6a2b" strokeWidth={hr * 0.16} style={{ cursor: "grab" }} onPointerDown={(ev) => startDrag(ev, "rotate", el)} />
+                  <rect x={rs.x - hr} y={rs.y - hr} width={hr * 2} height={hr * 2} fill="#cf6a2b" stroke="#fff" strokeWidth={hr * 0.12} style={{ cursor: "nwse-resize" }} onPointerDown={(ev) => startDrag(ev, "resize", el)} />
                 </>);
               })()}
             </DesignSvg>
