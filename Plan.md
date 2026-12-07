@@ -25,3 +25,7 @@ Next.js 16 + Supabase. Everything parameter-driven: products are rows with a `co
 - Fixed: designer drag (pointer capture handlers moved to the svg), mobile hero overlap.
 - Test data cleaned (unpaid quotes, QA user); 5 paid sample orders remain.
 - Submission email drafted in SUBMISSION_EMAIL.html (not sent). Repo is private: make public or add reviewers before sending.
+
+## Session 3: SMTP email verification (new requirement)
+- Built: nodemailer SMTP, `email_verifications` table (migration 0002), /api/auth/{signup,verify,resend}, login blocked until verified, Check-your-inbox UI with resend. 18/18 tests pass against a local SMTP server.
+- Pending: real SMTP credentials (Gmail app password) in .env.local + Vercel env, then deploy. Do NOT deploy before SMTP env is set on Vercel (signup would return 503).

@@ -13,12 +13,12 @@ A web-to-print platform for a six-division print business: labels & stickers, ra
 | Customer | `customer@dhprint.demo` | `DHprint#2026` |
 | Admin | `admin@dhprint.demo` | `DHprint#2026` |
 
-Anyone can also sign up at `/signup`. Test card for the sandbox gateway: `4242 4242 4242 4242`, any future expiry, any CVC. `4000 0000 0000 0002` demonstrates a decline.
+Anyone can also sign up at `/signup`: a verification email is sent over SMTP and the account can only sign in after the link is clicked (the two demo accounts are pre-verified). Test card for the sandbox gateway: `4242 4242 4242 4242`, any future expiry, any CVC. `4000 0000 0000 0002` demonstrates a decline.
 
 ## Setup
 
 1. Create a **new** Supabase project and a **new** Vercel account (per the brief).
-2. `cp .env.example .env.local` and fill in the Supabase URL, anon key, service-role key and the database connection string.
+2. `cp .env.example .env.local` and fill in the Supabase URL, anon key, service-role key, the database connection string and the SMTP settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`).
 3. `npm install`
 4. `npm run db:setup` - applies `supabase/migrations/0001_init.sql`, creates the three private storage buckets, seeds the catalogue (6 divisions, 6 flexible products, 12 templates) and the two demo accounts.
 5. `npm run dev`
@@ -61,7 +61,7 @@ Deploy: import the repo into Vercel, add the same environment variables (never c
 - **Currency / VAT:** GBP, 20% VAT, all prices VAT-inclusive; delivery £4.95 free over £75.
 - **Single-item orders:** one configured product per order keeps proofing and the pipeline unambiguous. `orders` can gain an `order_items` table for multi-item baskets without touching proofs/files.
 - **Print area for circular products:** the inscribed square minus the safe margin.
-- **Sign-up** uses the service role to create pre-confirmed accounts so the review flow is not blocked by email confirmation; turn on confirmation and move to `supabase.auth.signUp` for production.
+- **Email verification (SMTP):** sign-up creates an unconfirmed Supabase user and emails a single-use link via nodemailer (`lib/mail.ts`, `lib/verification.ts`). Only the SHA-256 of the token is stored (`email_verifications`), links expire after 24h, resend has a 60s cooldown and never reveals whether an account exists. Supabase refuses password login until `email_confirmed_at` is set, so verification cannot be bypassed.
 - **Payments:** a sandbox gateway runs when no Stripe key is configured; card data is validated but never stored. Setting `STRIPE_SECRET_KEY` switches to hosted Stripe Checkout (PCI-compliant redirect) with webhook confirmation.
 - **CSV merge** is capped at 500 rows per run to stay inside a serverless invocation; larger jobs can be split or moved to a queue.
 - **Fonts:** six open fonts shipped once in `public/fonts` and used by both browser and server so the proof matches the print file.
