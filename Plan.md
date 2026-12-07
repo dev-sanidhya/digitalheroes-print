@@ -28,4 +28,4 @@ Next.js 16 + Supabase. Everything parameter-driven: products are rows with a `co
 
 ## Session 3: SMTP email verification (new requirement)
 - Built: nodemailer SMTP, `email_verifications` table (migration 0002), /api/auth/{signup,verify,resend}, login blocked until verified, Check-your-inbox UI with resend. 18/18 tests pass against a local SMTP server.
-- Pending: real SMTP credentials (Gmail app password) in .env.local + Vercel env, then deploy. Do NOT deploy before SMTP env is set on Vercel (signup would return 503).
+- DONE: Gmail SMTP (app password 'DH Print') set in .env.local + Vercel env, deployed. Live test passed: signup -> email in real inbox -> login blocked -> link verifies -> login works -> link single-use. To revoke: delete 'DH Print' at myaccount.google.com/apppasswords and rotate SMTP_PASS on Vercel.
