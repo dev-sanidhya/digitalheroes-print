@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "./supabase/server";
+import { sendMail, smtpConfigured } from "./mail";
 
 /**
  * Email notifications: every message is written to the `notifications` outbox
@@ -16,7 +17,13 @@ export async function notify(opts: {
   }
   let sent = false, error: string | null = null;
   const key = process.env.RESEND_API_KEY;
-  if (key && to) {
+  if (smtpConfigured() && to) {
+    try {
+      const html = `<div style="font-family:system-ui,sans-serif;max-width:520px;margin:auto;padding:24px;color:#111"><h2 style="margin:0 0 12px">${opts.subject}</h2><p style="line-height:1.6;white-space:pre-line">${opts.body}</p><p style="color:#777;font-size:12px;margin-top:24px">Digital Heroes Print</p></div>`;
+      await sendMail(to, opts.subject, html, opts.body);
+      sent = true;
+    } catch (e) { error = String(e).slice(0, 300); }
+  } else if (key && to) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
